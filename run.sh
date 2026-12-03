@@ -32,6 +32,6 @@ case $1 in
         popd
     ;;
     *)
-        die "Invalid argument"
+        [ -f build/cppage ]  && ./build/cppage || die "First build!"
     ;;
 esac
