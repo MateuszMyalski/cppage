@@ -19,6 +19,18 @@ case $1 in
     run)
         ./build/cppage
     ;;
+    age-sample)
+        [ -e age-sample ] || mkdir age-sample
+        rm -rf age-sample/*
+        pushd age-sample
+        age-keygen -o key.txt
+        echo "Hello World!" > input.txt
+        KEY=$(grep 'public key' key.txt | awk -F ': ' '{print $2}')
+        age -r "$KEY" input.txt > output.txt.age
+        age -r "$KEY" -a input.txt > output.txt.armored.age
+        age --decrypt -i key.txt -o output.txt output.txt.age
+        popd
+    ;;
     *)
         die "Invalid argument"
     ;;
