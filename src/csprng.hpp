@@ -1,14 +1,15 @@
 #pragma once
 
+#include <cstddef>
 #include <expected>
-#include <stdint.h>
-#include <string_view>
 
-class CCSPRNG {
+class CSPRNG {
 
   public:
-    CCSPRNG();
-    ~CCSPRNG();
+    using Error = int;
 
-    std::expected<uint8_t, std::string_view> generate() noexcept;
+    CSPRNG();
+    ~CSPRNG();
+
+    std::expected<std::byte, Error> generate() noexcept;
 };

@@ -4,6 +4,7 @@ project(cppage)
 add_executable(cppage
     src/main.cpp
     src/csprng_openssl.cpp
+    src/hmac_openssl.cpp
 )
 
 target_include_directories(cppage PUBLIC

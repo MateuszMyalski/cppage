@@ -1,23 +1,20 @@
 #include "csprng.hpp"
-#include <cstdint>
-#include <format>
+
 #include <openssl/err.h>
 #include <openssl/rand.h>
-#include <string>
 
-CCSPRNG::CCSPRNG() {}
+CSPRNG::CSPRNG() {}
 
-std::expected<uint8_t, std::string_view> CCSPRNG::generate() noexcept {
-
+std::expected<std::byte, CSPRNG::Error> CSPRNG::generate() noexcept {
     uint8_t random_byte;
     int status = RAND_priv_bytes(&random_byte, 1);
 
+    // TODO: Does OpenSSL have any macro as success?
     if (status != 1) {
-
-        return std::unexpected(std::format("Unable to generate CSPRNG byte: %d.", ERR_get_error()));
+        return std::unexpected(ERR_get_error());
     }
 
-    return random_byte;
+    return std::byte{random_byte};
 }
 
-CCSPRNG::~CCSPRNG() {}
+CSPRNG::~CSPRNG() {}
