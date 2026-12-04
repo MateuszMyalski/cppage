@@ -19,6 +19,9 @@ case $1 in
     run)
         ./build/cppage
     ;;
+    format)
+        clang-format --style=file src/* -i --sort-includes
+    ;;
     age-sample)
         [ -e age-sample ] || mkdir age-sample
         rm -rf age-sample/*

@@ -6,9 +6,9 @@
 
 class CRand {
 
-public:
-  CRand();
-  ~CRand();
+  public:
+    CRand();
+    ~CRand();
 
-  std::expected<uint8_t, std::string_view> generate() noexcept;
+    std::expected<uint8_t, std::string_view> generate() noexcept;
 };
