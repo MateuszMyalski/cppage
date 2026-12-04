@@ -4,11 +4,11 @@
 #include <stdint.h>
 #include <string_view>
 
-class CRand {
+class CCSPRNG {
 
   public:
-    CRand();
-    ~CRand();
+    CCSPRNG();
+    ~CCSPRNG();
 
     std::expected<uint8_t, std::string_view> generate() noexcept;
 };

@@ -1,13 +1,13 @@
-#include "rand.hpp"
+#include "csprng.hpp"
 #include <cstdint>
 #include <format>
 #include <openssl/err.h>
 #include <openssl/rand.h>
 #include <string>
 
-CRand::CRand() {}
+CCSPRNG::CCSPRNG() {}
 
-std::expected<uint8_t, std::string_view> CRand::generate() noexcept {
+std::expected<uint8_t, std::string_view> CCSPRNG::generate() noexcept {
 
     uint8_t random_byte;
     int status = RAND_priv_bytes(&random_byte, 1);
@@ -20,4 +20,4 @@ std::expected<uint8_t, std::string_view> CRand::generate() noexcept {
     return random_byte;
 }
 
-CRand::~CRand() {}
+CCSPRNG::~CCSPRNG() {}

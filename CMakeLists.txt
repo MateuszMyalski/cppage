@@ -3,7 +3,7 @@ project(cppage)
 
 add_executable(cppage
     src/main.cpp
-    src/rand_openssl.cpp
+    src/csprng_openssl.cpp
 )
 
 target_include_directories(cppage PUBLIC

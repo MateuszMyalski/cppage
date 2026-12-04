@@ -1,12 +1,12 @@
 #include <iostream>
 #include <ostream>
 
-#include "rand.hpp"
+#include "csprng.hpp"
 
 int main(int argc, char *argv[]) {
     std::cout << "Hello World" << std::endl;
 
-    CRand csprng = CRand();
+    CCSPRNG csprng = CCSPRNG();
 
     auto random_byte = csprng.generate();
     if (random_byte.has_value()) {
