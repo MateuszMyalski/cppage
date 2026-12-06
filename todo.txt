@@ -1,0 +1,2 @@
+1. Cryptograhpic classes must be based on interfaces to seperate implementation from the AGE algo
+2. "cassert" must be changed to assert replacable by the user with own implementation
