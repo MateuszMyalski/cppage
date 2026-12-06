@@ -1,9 +1,9 @@
 #include "hmac.hpp"
 #include <cassert>
+#include <openssl/err.h>
 #include <openssl/evp.h>
 #include <openssl/hmac.h>
 #include <string_view>
-#include <openssl/err.h>
 
 HMAC_SHA_256::HMAC_SHA_256(std::span<const std::byte> key)
     : m_key(key), m_mac{nullptr, EVP_MAC_free}, m_mac_ctx{nullptr, EVP_MAC_CTX_free} {
@@ -19,8 +19,6 @@ HMAC_SHA_256::HMAC_SHA_256(std::span<const std::byte> key)
         OSSL_PARAM_utf8_string("digest", digest, sizeof(digest) - 11),
         OSSL_PARAM_END,
     };
-    // params[params_n++] = OSSL_PARAM_construct_utf8_string("digest", digest_name.data(), 0);
-    // params[params_n] = OSSL_PARAM_construct_end();
 
     int ok = EVP_MAC_init(m_mac_ctx.get(), reinterpret_cast<const unsigned char *>(m_key.data()), m_key.size(), params);
     assert(0 != ok);
