@@ -1,2 +1,8 @@
 1. Cryptograhpic classes must be based on interfaces to seperate implementation from the AGE algo
 2. "cassert" must be changed to assert replacable by the user with own implementation
+3. Add noexepct to missing places
+4. Add reinit to HMAC
+5. For openssl error handling to use:
+    char buffer[1024];
+    if(ERR_error_string(ERR_get_error(), buffer))
+        printf("OpenSSL: %s\r\n",  buffer);

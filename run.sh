@@ -14,7 +14,7 @@ case $1 in
         cmake -B build .
     ;;
     build)
-        make -C build
+        make -C build -j
     ;;
     run)
         ./build/cppage

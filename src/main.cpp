@@ -1,4 +1,5 @@
 #include <array>
+#include <cstddef>
 #include <cstdint>
 #include <iostream>
 #include <ostream>
@@ -24,6 +25,19 @@ int main(int argc, char *argv[]) {
     HMAC_SHA_256 hmac = HMAC_SHA_256(std::as_bytes(std::span{hmac_key}));
 
     hmac.update(std::as_bytes(std::span{hmac_data}));
+    HMAC_SHA_256::Mac mac = hmac.final();
+    printf("HMAC SHA-256: \r\n");
+    size_t n = 0;
+    for (auto &byte : mac) {
+        std::array<char, 12> buffer;
+        snprintf(buffer.data(), buffer.size(), " [%2ld] 0x%x", n++, std::to_integer<std::uint8_t>(byte));
+        printf("%8s", buffer.data());
+        if (n % 3 == 0) {
+            printf("\r\n");
+        }
+    }
+    printf("\r\n");
+
 
     return 0;
 }
